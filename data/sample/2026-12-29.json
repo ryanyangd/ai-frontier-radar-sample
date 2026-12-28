@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-29",
+  "sample": true,
+  "en": {
+    "headline": "Put route rules in the repository with the code",
+    "what_changed": "Imagine a security review asked when an admin page had become public. The setting lived in a portal, so there was no history, no reviewer, and no quick way to put it back.",
+    "why_it_matters": "Access rules are architecture, and they deserve the same review as code. When routes, headers and roles live in a file beside the application, a change is visible in a pull request and easy to reverse. It also lets a test fail when somebody removes a protection.",
+    "try_it": "Choose one web app and find where its access rules are stored. If the answer is a portal, export them to a file and commit it. Then write a single automated check that fails when the catch-all route no longer requires a role. The configuration reference below lists the available fields."
+  },
+  "zh": {
+    "headline": "把路由规则与代码放在同一个仓库",
+    "what_changed": "假设安全评审问起某个管理页面是什么时候变成公开的。由于该设置只保存在门户中，既没有历史记录，也没有审核人，更无法快速恢复。",
+    "why_it_matters": "访问规则属于架构的一部分，应当像代码一样接受评审。把路由、标头和角色写在应用旁边的文件里，每次改动都能在拉取请求中看到，也容易撤销。如果有人删除了保护措施，测试也能随之失败并发出提醒。",
+    "try_it": "选择一个 Web 应用，找出它的访问规则保存在哪里。如果答案是门户，就把规则导出为文件并提交。然后编写一项自动检查：当兜底路由不再要求角色时，检查就会失败。下方的配置参考列出了可用字段。"
+  },
+  "links": [
+    {
+      "title": "Configure Azure Static Web Apps",
+      "title_zh": "配置 Azure Static Web Apps",
+      "url": "https://learn.microsoft.com/en-us/azure/static-web-apps/configuration"
+    },
+    {
+      "title": "Authenticate and authorise Static Web Apps",
+      "title_zh": "Static Web Apps 的身份验证和授权",
+      "url": "https://learn.microsoft.com/en-us/azure/static-web-apps/authentication-authorization"
+    }
+  ]
+}

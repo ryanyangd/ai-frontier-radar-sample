@@ -1,0 +1,182 @@
+[
+ {
+  "en": {
+   "headline": "Put one gateway in front of every model",
+   "what_changed": "Imagine three product teams each launched a chatbot this month, and each one called a different model provider directly with its own key. Nobody can say what the company spent, or which prompts left the network.",
+   "why_it_matters": "A shared gateway gives you one place for identity, quotas, logging and failover, so teams can swap models without changing application code. It also becomes a critical dependency, so design it with zone redundancy and a clear owner before the second team arrives.",
+   "try_it": "List every model endpoint your team calls today. For each, write down who holds the key, where usage is logged, and what happens when the endpoint is down. Any blank cell is a requirement for the gateway. Then read the capability list linked below and match one feature to each blank."
+  },
+  "zh": {
+   "headline": "为所有模型设置统一网关",
+   "what_changed": "假设本月有三个产品团队各自上线了聊天机器人，每个团队都用自己的密钥直接调用不同的模型供应商。没有人说得清公司花了多少钱，也不知道哪些提示词离开了内部网络。",
+   "why_it_matters": "共享网关把身份、配额、日志和故障转移集中到一处，团队更换模型时无需修改应用代码。它同时也会成为关键依赖，因此在第二个团队接入之前，就要做好可用区冗余设计，并明确由谁负责。",
+   "try_it": "列出团队目前调用的所有模型终结点，并逐一写下：谁持有密钥、用量记录在哪里、终结点中断时会发生什么。填不出来的空格，就是网关需要满足的需求。然后阅读下方的功能列表，为每个空格找到一项对应的功能。"
+  },
+  "links": [
+   "gateway",
+   "gwguide"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Cap tokens per team before the bill does it for you",
+   "what_changed": "Imagine a retry loop in a test environment used a month of model budget over a weekend. Request-rate limits were in place, but every request was small in number and very large in tokens.",
+   "why_it_matters": "Model cost follows tokens, not calls. A landing zone that limits only request rates leaves the expensive dimension open. Set token limits per subscription or per application, return a clear error when one is reached, and send the counts to the same place as your other cost data.",
+   "try_it": "Read the token limit policy reference and draft one policy for a single test application. Choose a tokens-per-minute figure from last week's real peak, plus a margin. Write one sentence describing what the user sees when the limit is reached, because that message is part of the design."
+  },
+  "zh": {
+   "headline": "按团队限制令牌用量，别等账单来提醒",
+   "what_changed": "假设测试环境中的一个重试循环，在一个周末就用完了整月的模型预算。当时已经设置了请求频率限制，但请求次数并不多，每个请求消耗的令牌却非常多。",
+   "why_it_matters": "模型费用取决于令牌数，而不是调用次数。如果着陆区只限制请求频率，真正昂贵的部分就没有受到控制。应按订阅或应用设置令牌上限，达到上限时返回清晰的错误信息，并把用量数据与其他成本数据汇总到一处。",
+   "try_it": "阅读令牌限制策略参考文档，为一个测试应用起草一条策略。以上周的实际峰值加上余量，确定每分钟令牌数。再用一句话写明达到上限时用户会看到什么，因为这条提示也是设计的一部分。"
+  },
+  "links": [
+   "tokens",
+   "gateway"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Take the API keys out of your AI apps",
+   "what_changed": "Imagine an audit found the same model API key in four repositories, two pipelines and a shared notebook. Rotating it meant finding every copy, and one missed copy broke a customer-facing service.",
+   "why_it_matters": "Managed identity removes the secret, and with it the rotation plan, the leak risk and the argument about who owns the key. It also lets you grant each workload only the model access it needs, and see in the logs which workload made each call.",
+   "try_it": "Pick one non-production app that reads a model key from configuration. Note the identity it already runs as, the role it would need, and the line of code that loads the key. Those three facts are your change request. Use the authentication guide below to confirm the options for your gateway."
+  },
+  "zh": {
+   "headline": "让 AI 应用不再依赖 API 密钥",
+   "what_changed": "假设一次审计在四个代码仓库、两条流水线和一个共享笔记本中发现了同一个模型 API 密钥。轮换密钥时必须找到每一份副本，而漏掉的一份导致面向客户的服务中断。",
+   "why_it_matters": "托管标识让密钥不复存在，也就不再需要轮换计划，不再有泄露风险，也不必争论密钥归谁管理。它还能让每个工作负载只获得所需的模型访问权限，并在日志中显示每次调用来自哪个工作负载。",
+   "try_it": "选择一个从配置中读取模型密钥的非生产应用。记下它当前运行所用的标识、它需要的角色，以及加载密钥的那行代码。这三项信息就是你的变更申请。然后参考下方的身份验证指南，确认网关支持哪些方式。"
+  },
+  "links": [
+   "auth",
+   "apimwaf"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Plan for the model region that is full",
+   "what_changed": "Imagine a launch went well until mid-morning, when the only model deployment ran out of capacity. The application was healthy in two zones, and both of them were waiting on the same throttled endpoint.",
+   "why_it_matters": "Model capacity is a separate failure domain from compute. Treat it like one: more than one deployment, a defined order of preference, and a rule for when to spill over. Check data residency before you add a second region, because failover can quietly move customer data.",
+   "try_it": "Draw your current request path on one line, then cross out the model endpoint. Write what the user would see. Next, compare the multiple-backend patterns in the guide below and choose the simplest one that changes that answer. Note what it costs when nothing is failing."
+  },
+  "zh": {
+   "headline": "为模型区域容量不足做好准备",
+   "what_changed": "假设某次上线一直很顺利，直到上午十点左右，唯一的模型部署耗尽了容量。应用在两个可用区都运行正常，但两边都在等待同一个被限流的终结点。",
+   "why_it_matters": "模型容量是独立于计算资源的故障域，应当按故障域来设计：准备多个部署，确定优先顺序，并制定何时切换的规则。增加第二个区域之前，先核对数据驻留要求，因为故障转移可能在不知不觉中把客户数据移到别处。",
+   "try_it": "用一行画出当前的请求路径，然后划掉模型终结点，写下用户会看到什么。接着对比下方指南中的多后端模式，选出能改变这一结果的最简单方案，并记下它在一切正常时的成本。"
+  },
+  "links": [
+   "multi",
+   "gwguide"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Decide where AI workloads live in your landing zone",
+   "what_changed": "Imagine a platform team was asked to approve its fifth AI project of the quarter. Each one had requested a new subscription, a new network range and its own exception to the private access policy.",
+   "why_it_matters": "Repeated exceptions are a sign that the platform is missing a pattern. Decide once which AI services are shared, which belong to each workload, and which policies apply to both. Projects then start from an approved shape, and reviews can focus on data and risk.",
+   "try_it": "Take the last two AI requests your team reviewed and list every exception they needed. Circle those that appear twice. Each circled item is a candidate for the standard landing zone. Read the governance guide below and note where its advice differs from your current policy set."
+  },
+  "zh": {
+   "headline": "确定 AI 工作负载在着陆区中的位置",
+   "what_changed": "假设平台团队在本季度收到了第五个 AI 项目的审批请求。每个项目都申请了新的订阅、新的网络地址段，还各自要求不受专用访问策略的约束。",
+   "why_it_matters": "反复出现例外，说明平台缺少一种标准模式。应一次性决定哪些 AI 服务共享、哪些归各个工作负载所有，以及哪些策略对两者都适用。这样，项目可以从已批准的架构起步，评审也能专注于数据和风险。",
+   "try_it": "找出团队最近评审的两个 AI 请求，列出它们需要的每一项例外，并圈出出现过两次的内容。每个被圈出的项目，都可以考虑纳入标准着陆区。然后阅读下方的治理指南，记下它的建议与现有策略有哪些不同。"
+  },
+  "links": [
+   "ready",
+   "appdesign"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Design the app so the model can be replaced",
+   "what_changed": "Imagine a team wanted to move to a cheaper model and found that prompts, parsing and business rules were mixed together in one service. A change that looked like configuration became a six-week project.",
+   "why_it_matters": "Models change faster than applications. Keep prompts versioned, put model calls behind a small interface, and hold a test set that says whether an answer is good enough. That turns a model swap into a measured decision, and gives procurement a real choice.",
+   "try_it": "Choose one AI feature and write ten example inputs with the answer you would accept for each. Save them beside the code. That small file is your first evaluation set, and it is enough to compare two models tomorrow. Then check the design guide below for what to separate next."
+  },
+  "zh": {
+   "headline": "设计可以随时更换模型的应用",
+   "what_changed": "假设一个团队想换用更便宜的模型，却发现提示词、解析逻辑和业务规则全都混在同一个服务里。原本看似修改配置的小事，变成了为期六周的项目。",
+   "why_it_matters": "模型的更新速度比应用快。应对提示词进行版本管理，把模型调用放在一个精简的接口之后，并准备一套测试集来判断答案是否合格。这样，更换模型就成为有数据支撑的决定，采购时也有了真正的选择余地。",
+   "try_it": "选择一项 AI 功能，写出十个示例输入，并为每个输入写下你能接受的答案，与代码保存在一起。这个小文件就是你的第一套评估集，明天就能用它比较两个模型。然后查看下方的设计指南，了解下一步该拆分什么。"
+  },
+  "links": [
+   "appdesign",
+   "gwguide"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Give your AI gateway an owner and a service level",
+   "what_changed": "Imagine a shared AI gateway began as an experiment and now carries traffic for nine applications. It still runs on one instance, and the person who built it has moved to another team.",
+   "why_it_matters": "Shared components inherit the highest criticality of anything that depends on them. If a claims system uses the gateway, the gateway needs the claims system's availability target, change process and on-call cover. Agree on this before adoption, while saying no is still cheap.",
+   "try_it": "Find the most critical application behind your busiest shared API. Compare its availability target with the target of the API itself. If the API's is lower, or missing, write a two-line risk note. Use the service guide below to pick the first reliability setting you would change."
+  },
+  "zh": {
+   "headline": "为 AI 网关指定负责人和服务级别",
+   "what_changed": "假设一个共享 AI 网关最初只是实验，现在却承载着九个应用的流量。它仍然只运行在一个实例上，而当初搭建它的人已经调到了其他团队。",
+   "why_it_matters": "共享组件的重要级别，应等同于依赖它的最关键的应用。如果理赔系统使用这个网关，网关就需要达到理赔系统的可用性目标，并采用同样的变更流程和值班安排。这些要在推广之前商定，因为那时拒绝的代价还很小。",
+   "try_it": "找出最繁忙的共享 API 背后最关键的应用，把它的可用性目标与 API 自身的目标进行比较。如果 API 的目标更低，或者根本没有，就写两行风险说明。然后参考下方的服务指南，选出你最先要调整的可靠性设置。"
+  },
+  "links": [
+   "apimwaf",
+   "gateway"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Log enough to explain an answer later",
+   "what_changed": "Imagine a customer challenged an automated answer three weeks after receiving it. The team could show that the request succeeded, but not which prompt version, documents or model had produced the text.",
+   "why_it_matters": "Ordinary request logs do not explain generated content. For regulated work, record the model version, prompt version, retrieved sources and safety outcome together, under one identifier. Set retention and access rules at the same time, because these logs can contain personal data.",
+   "try_it": "Pick one AI response from a test system and try to reconstruct how it was made using only your logs. Write down each missing fact. Rank the list by how hard it would be to defend the gap to an auditor, then add the first field today."
+  },
+  "zh": {
+   "headline": "记录足够的信息，以便日后解释答案",
+   "what_changed": "假设一位客户在收到自动答复三周后提出质疑。团队能证明请求已成功处理，却说不清那段文字由哪个版本的提示词、哪些文档和哪个模型生成。",
+   "why_it_matters": "普通的请求日志无法解释生成的内容。对于受监管的业务，应使用同一个标识符，一并记录模型版本、提示词版本、检索来源和安全检查结果。同时要设定保留期限和访问规则，因为这些日志可能包含个人数据。",
+   "try_it": "从测试系统中选一条 AI 回复，只用现有日志尝试还原它的生成过程，并写下每一项缺失的信息。按照向审计人员解释的难度排序，今天就把排在首位的字段加进日志。"
+  },
+  "links": [
+   "appdesign",
+   "ready"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Check who can sign in, not just that they must",
+   "what_changed": "Imagine an internal dashboard required sign-in, so the team considered it private. Any person with a free account at the identity provider could sign in, and the dashboard showed them everything.",
+   "why_it_matters": "Authentication proves who someone is. Authorisation decides whether they should be here. Static sites, internal tools and AI front ends often stop at the first step, because the default role for any signed-in user looks like protection. Assign a named role, and require it on every route.",
+   "try_it": "Open the route rules for one internal site and look for the role each route requires. If it accepts any authenticated user, sign in with a personal account and see what loads. Then add a custom role, invite only the people who need it, and test again."
+  },
+  "zh": {
+   "headline": "不仅要求登录，还要确认谁能登录",
+   "what_changed": "假设某个内部仪表板要求登录，团队因此认为它是私密的。但任何人只要在身份提供商那里注册一个免费帐户就能登录，并看到仪表板上的全部内容。",
+   "why_it_matters": "身份验证确认一个人是谁，授权决定这个人是否应该进入。静态网站、内部工具和 AI 前端往往只做到第一步，因为“已登录用户”这个默认角色看起来像是一种保护。应分配专门的角色，并要求每条路由都具备该角色。",
+   "try_it": "打开一个内部网站的路由规则，查看每条路由要求什么角色。如果任何已登录的用户都能访问，就用个人帐户登录，看看会显示什么。然后添加自定义角色，只邀请有需要的人，再测试一次。"
+  },
+  "links": [
+   "swaauth",
+   "swaconfig"
+  ]
+ },
+ {
+  "en": {
+   "headline": "Put route rules in the repository with the code",
+   "what_changed": "Imagine a security review asked when an admin page had become public. The setting lived in a portal, so there was no history, no reviewer, and no quick way to put it back.",
+   "why_it_matters": "Access rules are architecture, and they deserve the same review as code. When routes, headers and roles live in a file beside the application, a change is visible in a pull request and easy to reverse. It also lets a test fail when somebody removes a protection.",
+   "try_it": "Choose one web app and find where its access rules are stored. If the answer is a portal, export them to a file and commit it. Then write a single automated check that fails when the catch-all route no longer requires a role. The configuration reference below lists the available fields."
+  },
+  "zh": {
+   "headline": "把路由规则与代码放在同一个仓库",
+   "what_changed": "假设安全评审问起某个管理页面是什么时候变成公开的。由于该设置只保存在门户中，既没有历史记录，也没有审核人，更无法快速恢复。",
+   "why_it_matters": "访问规则属于架构的一部分，应当像代码一样接受评审。把路由、标头和角色写在应用旁边的文件里，每次改动都能在拉取请求中看到，也容易撤销。如果有人删除了保护措施，测试也能随之失败并发出提醒。",
+   "try_it": "选择一个 Web 应用，找出它的访问规则保存在哪里。如果答案是门户，就把规则导出为文件并提交。然后编写一项自动检查：当兜底路由不再要求角色时，检查就会失败。下方的配置参考列出了可用字段。"
+  },
+  "links": [
+   "swaconfig",
+   "swaauth"
+  ]
+ }
+]

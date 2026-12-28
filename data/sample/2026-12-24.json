@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-24",
+  "sample": true,
+  "en": {
+    "headline": "Decide where AI workloads live in your landing zone",
+    "what_changed": "Imagine a platform team was asked to approve its fifth AI project of the quarter. Each one had requested a new subscription, a new network range and its own exception to the private access policy.",
+    "why_it_matters": "Repeated exceptions are a sign that the platform is missing a pattern. Decide once which AI services are shared, which belong to each workload, and which policies apply to both. Projects then start from an approved shape, and reviews can focus on data and risk.",
+    "try_it": "Take the last two AI requests your team reviewed and list every exception they needed. Circle those that appear twice. Each circled item is a candidate for the standard landing zone. Read the governance guide below and note where its advice differs from your current policy set."
+  },
+  "zh": {
+    "headline": "确定 AI 工作负载在着陆区中的位置",
+    "what_changed": "假设平台团队在本季度收到了第五个 AI 项目的审批请求。每个项目都申请了新的订阅、新的网络地址段，还各自要求不受专用访问策略的约束。",
+    "why_it_matters": "反复出现例外，说明平台缺少一种标准模式。应一次性决定哪些 AI 服务共享、哪些归各个工作负载所有，以及哪些策略对两者都适用。这样，项目可以从已批准的架构起步，评审也能专注于数据和风险。",
+    "try_it": "找出团队最近评审的两个 AI 请求，列出它们需要的每一项例外，并圈出出现过两次的内容。每个被圈出的项目，都可以考虑纳入标准着陆区。然后阅读下方的治理指南，记下它的建议与现有策略有哪些不同。"
+  },
+  "links": [
+    {
+      "title": "Architecture and governance for AI",
+      "title_zh": "AI 的架构与治理",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/ready"
+    },
+    {
+      "title": "Application design for AI workloads",
+      "title_zh": "AI 工作负载的应用设计",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/application-design"
+    }
+  ]
+}

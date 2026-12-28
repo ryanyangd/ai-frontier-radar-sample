@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-25",
+  "sample": true,
+  "en": {
+    "headline": "Design the app so the model can be replaced",
+    "what_changed": "Imagine a team wanted to move to a cheaper model and found that prompts, parsing and business rules were mixed together in one service. A change that looked like configuration became a six-week project.",
+    "why_it_matters": "Models change faster than applications. Keep prompts versioned, put model calls behind a small interface, and hold a test set that says whether an answer is good enough. That turns a model swap into a measured decision, and gives procurement a real choice.",
+    "try_it": "Choose one AI feature and write ten example inputs with the answer you would accept for each. Save them beside the code. That small file is your first evaluation set, and it is enough to compare two models tomorrow. Then check the design guide below for what to separate next."
+  },
+  "zh": {
+    "headline": "设计可以随时更换模型的应用",
+    "what_changed": "假设一个团队想换用更便宜的模型，却发现提示词、解析逻辑和业务规则全都混在同一个服务里。原本看似修改配置的小事，变成了为期六周的项目。",
+    "why_it_matters": "模型的更新速度比应用快。应对提示词进行版本管理，把模型调用放在一个精简的接口之后，并准备一套测试集来判断答案是否合格。这样，更换模型就成为有数据支撑的决定，采购时也有了真正的选择余地。",
+    "try_it": "选择一项 AI 功能，写出十个示例输入，并为每个输入写下你能接受的答案，与代码保存在一起。这个小文件就是你的第一套评估集，明天就能用它比较两个模型。然后查看下方的设计指南，了解下一步该拆分什么。"
+  },
+  "links": [
+    {
+      "title": "Application design for AI workloads",
+      "title_zh": "AI 工作负载的应用设计",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/application-design"
+    },
+    {
+      "title": "Access language models through a gateway",
+      "title_zh": "通过网关访问语言模型",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide"
+    }
+  ]
+}

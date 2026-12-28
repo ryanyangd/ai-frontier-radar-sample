@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-28",
+  "sample": true,
+  "en": {
+    "headline": "Check who can sign in, not just that they must",
+    "what_changed": "Imagine an internal dashboard required sign-in, so the team considered it private. Any person with a free account at the identity provider could sign in, and the dashboard showed them everything.",
+    "why_it_matters": "Authentication proves who someone is. Authorisation decides whether they should be here. Static sites, internal tools and AI front ends often stop at the first step, because the default role for any signed-in user looks like protection. Assign a named role, and require it on every route.",
+    "try_it": "Open the route rules for one internal site and look for the role each route requires. If it accepts any authenticated user, sign in with a personal account and see what loads. Then add a custom role, invite only the people who need it, and test again."
+  },
+  "zh": {
+    "headline": "不仅要求登录，还要确认谁能登录",
+    "what_changed": "假设某个内部仪表板要求登录，团队因此认为它是私密的。但任何人只要在身份提供商那里注册一个免费帐户就能登录，并看到仪表板上的全部内容。",
+    "why_it_matters": "身份验证确认一个人是谁，授权决定这个人是否应该进入。静态网站、内部工具和 AI 前端往往只做到第一步，因为“已登录用户”这个默认角色看起来像是一种保护。应分配专门的角色，并要求每条路由都具备该角色。",
+    "try_it": "打开一个内部网站的路由规则，查看每条路由要求什么角色。如果任何已登录的用户都能访问，就用个人帐户登录，看看会显示什么。然后添加自定义角色，只邀请有需要的人，再测试一次。"
+  },
+  "links": [
+    {
+      "title": "Authenticate and authorise Static Web Apps",
+      "title_zh": "Static Web Apps 的身份验证和授权",
+      "url": "https://learn.microsoft.com/en-us/azure/static-web-apps/authentication-authorization"
+    },
+    {
+      "title": "Configure Azure Static Web Apps",
+      "title_zh": "配置 Azure Static Web Apps",
+      "url": "https://learn.microsoft.com/en-us/azure/static-web-apps/configuration"
+    }
+  ]
+}

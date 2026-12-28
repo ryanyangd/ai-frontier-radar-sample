@@ -1,0 +1,64 @@
+name: Site
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Starts before 7 AM because GitHub often runs scheduled jobs late. The second is a backup.
+    - cron: "20 6 * * *"
+      timezone: "Australia/Sydney"
+    - cron: "50 6 * * *"
+      timezone: "Australia/Sydney"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s tests
+      - name: Add today's sample page
+        if: github.event_name != 'push'
+        run: |
+          python pipeline/daily.py
+          git add data
+          if git diff --cached --quiet; then echo "No new page"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add daily sample page"
+          git push
+  deploy:
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/configure-pages@v6
+      - run: python web/build.py --data data/sample --out dist --base "/${GITHUB_REPOSITORY#*/}/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

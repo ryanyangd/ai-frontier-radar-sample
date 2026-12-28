@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-20",
+  "sample": true,
+  "en": {
+    "headline": "Put one gateway in front of every model",
+    "what_changed": "Imagine three product teams each launched a chatbot this month, and each one called a different model provider directly with its own key. Nobody can say what the company spent, or which prompts left the network.",
+    "why_it_matters": "A shared gateway gives you one place for identity, quotas, logging and failover, so teams can swap models without changing application code. It also becomes a critical dependency, so design it with zone redundancy and a clear owner before the second team arrives.",
+    "try_it": "List every model endpoint your team calls today. For each, write down who holds the key, where usage is logged, and what happens when the endpoint is down. Any blank cell is a requirement for the gateway. Then read the capability list linked below and match one feature to each blank."
+  },
+  "zh": {
+    "headline": "为所有模型设置统一网关",
+    "what_changed": "假设本月有三个产品团队各自上线了聊天机器人，每个团队都用自己的密钥直接调用不同的模型供应商。没有人说得清公司花了多少钱，也不知道哪些提示词离开了内部网络。",
+    "why_it_matters": "共享网关把身份、配额、日志和故障转移集中到一处，团队更换模型时无需修改应用代码。它同时也会成为关键依赖，因此在第二个团队接入之前，就要做好可用区冗余设计，并明确由谁负责。",
+    "try_it": "列出团队目前调用的所有模型终结点，并逐一写下：谁持有密钥、用量记录在哪里、终结点中断时会发生什么。填不出来的空格，就是网关需要满足的需求。然后阅读下方的功能列表，为每个空格找到一项对应的功能。"
+  },
+  "links": [
+    {
+      "title": "AI gateway capabilities in Azure API Management",
+      "title_zh": "Azure API 管理中的 AI 网关功能",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities"
+    },
+    {
+      "title": "Access language models through a gateway",
+      "title_zh": "通过网关访问语言模型",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide"
+    }
+  ]
+}

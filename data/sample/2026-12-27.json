@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-27",
+  "sample": true,
+  "en": {
+    "headline": "Log enough to explain an answer later",
+    "what_changed": "Imagine a customer challenged an automated answer three weeks after receiving it. The team could show that the request succeeded, but not which prompt version, documents or model had produced the text.",
+    "why_it_matters": "Ordinary request logs do not explain generated content. For regulated work, record the model version, prompt version, retrieved sources and safety outcome together, under one identifier. Set retention and access rules at the same time, because these logs can contain personal data.",
+    "try_it": "Pick one AI response from a test system and try to reconstruct how it was made using only your logs. Write down each missing fact. Rank the list by how hard it would be to defend the gap to an auditor, then add the first field today."
+  },
+  "zh": {
+    "headline": "记录足够的信息，以便日后解释答案",
+    "what_changed": "假设一位客户在收到自动答复三周后提出质疑。团队能证明请求已成功处理，却说不清那段文字由哪个版本的提示词、哪些文档和哪个模型生成。",
+    "why_it_matters": "普通的请求日志无法解释生成的内容。对于受监管的业务，应使用同一个标识符，一并记录模型版本、提示词版本、检索来源和安全检查结果。同时要设定保留期限和访问规则，因为这些日志可能包含个人数据。",
+    "try_it": "从测试系统中选一条 AI 回复，只用现有日志尝试还原它的生成过程，并写下每一项缺失的信息。按照向审计人员解释的难度排序，今天就把排在首位的字段加进日志。"
+  },
+  "links": [
+    {
+      "title": "Application design for AI workloads",
+      "title_zh": "AI 工作负载的应用设计",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/application-design"
+    },
+    {
+      "title": "Architecture and governance for AI",
+      "title_zh": "AI 的架构与治理",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/ready"
+    }
+  ]
+}

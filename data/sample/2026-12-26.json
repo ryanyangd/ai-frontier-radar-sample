@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "sample": true,
+  "en": {
+    "headline": "Give your AI gateway an owner and a service level",
+    "what_changed": "Imagine a shared AI gateway began as an experiment and now carries traffic for nine applications. It still runs on one instance, and the person who built it has moved to another team.",
+    "why_it_matters": "Shared components inherit the highest criticality of anything that depends on them. If a claims system uses the gateway, the gateway needs the claims system's availability target, change process and on-call cover. Agree on this before adoption, while saying no is still cheap.",
+    "try_it": "Find the most critical application behind your busiest shared API. Compare its availability target with the target of the API itself. If the API's is lower, or missing, write a two-line risk note. Use the service guide below to pick the first reliability setting you would change."
+  },
+  "zh": {
+    "headline": "为 AI 网关指定负责人和服务级别",
+    "what_changed": "假设一个共享 AI 网关最初只是实验，现在却承载着九个应用的流量。它仍然只运行在一个实例上，而当初搭建它的人已经调到了其他团队。",
+    "why_it_matters": "共享组件的重要级别，应等同于依赖它的最关键的应用。如果理赔系统使用这个网关，网关就需要达到理赔系统的可用性目标，并采用同样的变更流程和值班安排。这些要在推广之前商定，因为那时拒绝的代价还很小。",
+    "try_it": "找出最繁忙的共享 API 背后最关键的应用，把它的可用性目标与 API 自身的目标进行比较。如果 API 的目标更低，或者根本没有，就写两行风险说明。然后参考下方的服务指南，选出你最先要调整的可靠性设置。"
+  },
+  "links": [
+    {
+      "title": "Well-Architected guide to API Management",
+      "title_zh": "API 管理的架构良好指南",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-api-management"
+    },
+    {
+      "title": "AI gateway capabilities in Azure API Management",
+      "title_zh": "Azure API 管理中的 AI 网关功能",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities"
+    }
+  ]
+}
