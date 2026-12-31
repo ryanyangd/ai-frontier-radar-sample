@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-31",
+  "sample": true,
+  "en": {
+    "headline": "Cap tokens per team before the bill does it for you",
+    "what_changed": "Imagine a retry loop in a test environment used a month of model budget over a weekend. Request-rate limits were in place, but every request was small in number and very large in tokens.",
+    "why_it_matters": "Model cost follows tokens, not calls. A landing zone that limits only request rates leaves the expensive dimension open. Set token limits per subscription or per application, return a clear error when one is reached, and send the counts to the same place as your other cost data.",
+    "try_it": "Read the token limit policy reference and draft one policy for a single test application. Choose a tokens-per-minute figure from last week's real peak, plus a margin. Write one sentence describing what the user sees when the limit is reached, because that message is part of the design."
+  },
+  "zh": {
+    "headline": "按团队限制令牌用量，别等账单来提醒",
+    "what_changed": "假设测试环境中的一个重试循环，在一个周末就用完了整月的模型预算。当时已经设置了请求频率限制，但请求次数并不多，每个请求消耗的令牌却非常多。",
+    "why_it_matters": "模型费用取决于令牌数，而不是调用次数。如果着陆区只限制请求频率，真正昂贵的部分就没有受到控制。应按订阅或应用设置令牌上限，达到上限时返回清晰的错误信息，并把用量数据与其他成本数据汇总到一处。",
+    "try_it": "阅读令牌限制策略参考文档，为一个测试应用起草一条策略。以上周的实际峰值加上余量，确定每分钟令牌数。再用一句话写明达到上限时用户会看到什么，因为这条提示也是设计的一部分。"
+  },
+  "links": [
+    {
+      "title": "Token limit policy reference",
+      "title_zh": "令牌限制策略参考",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy"
+    },
+    {
+      "title": "AI gateway capabilities in Azure API Management",
+      "title_zh": "Azure API 管理中的 AI 网关功能",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities"
+    }
+  ]
+}
