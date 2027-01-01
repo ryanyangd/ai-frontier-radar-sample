@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-01",
+  "sample": true,
+  "en": {
+    "headline": "Take the API keys out of your AI apps",
+    "what_changed": "Imagine an audit found the same model API key in four repositories, two pipelines and a shared notebook. Rotating it meant finding every copy, and one missed copy broke a customer-facing service.",
+    "why_it_matters": "Managed identity removes the secret, and with it the rotation plan, the leak risk and the argument about who owns the key. It also lets you grant each workload only the model access it needs, and see in the logs which workload made each call.",
+    "try_it": "Pick one non-production app that reads a model key from configuration. Note the identity it already runs as, the role it would need, and the line of code that loads the key. Those three facts are your change request. Use the authentication guide below to confirm the options for your gateway."
+  },
+  "zh": {
+    "headline": "让 AI 应用不再依赖 API 密钥",
+    "what_changed": "假设一次审计在四个代码仓库、两条流水线和一个共享笔记本中发现了同一个模型 API 密钥。轮换密钥时必须找到每一份副本，而漏掉的一份导致面向客户的服务中断。",
+    "why_it_matters": "托管标识让密钥不复存在，也就不再需要轮换计划，不再有泄露风险，也不必争论密钥归谁管理。它还能让每个工作负载只获得所需的模型访问权限，并在日志中显示每次调用来自哪个工作负载。",
+    "try_it": "选择一个从配置中读取模型密钥的非生产应用。记下它当前运行所用的标识、它需要的角色，以及加载密钥的那行代码。这三项信息就是你的变更申请。然后参考下方的身份验证指南，确认网关支持哪些方式。"
+  },
+  "links": [
+    {
+      "title": "Authenticate and authorise access to LLM APIs",
+      "title_zh": "对 LLM API 的访问进行身份验证和授权",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/api-management-authenticate-authorize-ai-apis"
+    },
+    {
+      "title": "Well-Architected guide to API Management",
+      "title_zh": "API 管理的架构良好指南",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-api-management"
+    }
+  ]
+}
