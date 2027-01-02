@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-02",
+  "sample": true,
+  "en": {
+    "headline": "Plan for the model region that is full",
+    "what_changed": "Imagine a launch went well until mid-morning, when the only model deployment ran out of capacity. The application was healthy in two zones, and both of them were waiting on the same throttled endpoint.",
+    "why_it_matters": "Model capacity is a separate failure domain from compute. Treat it like one: more than one deployment, a defined order of preference, and a rule for when to spill over. Check data residency before you add a second region, because failover can quietly move customer data.",
+    "try_it": "Draw your current request path on one line, then cross out the model endpoint. Write what the user would see. Next, compare the multiple-backend patterns in the guide below and choose the simplest one that changes that answer. Note what it costs when nothing is failing."
+  },
+  "zh": {
+    "headline": "为模型区域容量不足做好准备",
+    "what_changed": "假设某次上线一直很顺利，直到上午十点左右，唯一的模型部署耗尽了容量。应用在两个可用区都运行正常，但两边都在等待同一个被限流的终结点。",
+    "why_it_matters": "模型容量是独立于计算资源的故障域，应当按故障域来设计：准备多个部署，确定优先顺序，并制定何时切换的规则。增加第二个区域之前，先核对数据驻留要求，因为故障转移可能在不知不觉中把客户数据移到别处。",
+    "try_it": "用一行画出当前的请求路径，然后划掉模型终结点，写下用户会看到什么。接着对比下方指南中的多后端模式，选出能改变这一结果的最简单方案，并记下它在一切正常时的成本。"
+  },
+  "links": [
+    {
+      "title": "Use a gateway in front of several model deployments",
+      "title_zh": "在多个模型部署之前使用网关",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-multi-backend"
+    },
+    {
+      "title": "Access language models through a gateway",
+      "title_zh": "通过网关访问语言模型",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide"
+    }
+  ]
+}
